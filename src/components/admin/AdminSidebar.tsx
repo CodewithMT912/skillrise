@@ -3,7 +3,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3 } from "lucide-react";
 import {
   LayoutDashboard,
   BookOpen,
@@ -13,7 +12,11 @@ import {
   ArrowLeft,
   GraduationCap,
   Layers,
+  BarChart3,
+  ClipboardList,
+  Award,
 } from "lucide-react";
+
 import "../../styles/admin/AdminSidebar.css";
 
 const menuItems = [
@@ -27,9 +30,11 @@ const menuItems = [
     href: "/admin/courses",
     icon: BookOpen,
   },
-  { name: "Analytics", 
-    href: "/admin/analytics", 
-    icon: BarChart3 },
+  {
+    name: "Analytics",
+    href: "/admin/analytics",
+    icon: BarChart3,
+  },
   {
     name: "Sections Management",
     href: "/admin/sections",
@@ -39,6 +44,16 @@ const menuItems = [
     name: "Videos",
     href: "/admin/videos",
     icon: Video,
+  },
+  {
+    name: "Final Exam Management",
+    href: "/admin/final-exams",
+    icon: ClipboardList,
+  },
+  {
+    name: "Exam Results",
+    href: "/admin/exam-results",
+    icon: Award,
   },
   {
     name: "Students",
@@ -73,6 +88,7 @@ export default function AdminSidebar() {
       <nav className="admin-sidebar-nav">
         {menuItems.map((item) => {
           const Icon = item.icon;
+
           const active =
             pathname === item.href ||
             (item.href !== "/admin" &&

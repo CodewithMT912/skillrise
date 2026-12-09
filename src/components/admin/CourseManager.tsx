@@ -14,10 +14,12 @@ import {
   ArrowLeft,
   Play,
   X,
+  ClipboardList,
 } from "lucide-react";
 import Link from "next/link";
 
 import { createClient } from "@/lib/supabase";
+import LessonQuizManager from "./LessonQuizManager";
 import "../../styles/admin/CourseManager.css";
 
 type Course = {
@@ -71,6 +73,7 @@ function getYouTubeEmbedUrl(url: string): string | null {
         const match = parsed.pathname.match(
           /^\/(embed|shorts|live)\/([^/]+)/
         );
+
         videoId = match?.[2] || "";
       }
     }
@@ -119,6 +122,11 @@ export default function CourseManager({ slug }: { slug: string }) {
 
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [playingLesson, setPlayingLesson] = useState<string | null>(null);
+
+  // Controls which lesson's quiz manager is open.
+  const [managingQuizLesson, setManagingQuizLesson] = useState<string | null>(
+    null
+  );
 
   const fetchCourseData = useCallback(async () => {
     setLoading(true);
@@ -290,6 +298,8 @@ export default function CourseManager({ slug }: { slug: string }) {
       if (error) throw error;
 
       setPlayingLesson(null);
+      setManagingQuizLesson(null);
+
       await fetchCourseData();
     } catch (err: unknown) {
       console.error("Section deletion error:", err);
@@ -315,6 +325,10 @@ export default function CourseManager({ slug }: { slug: string }) {
 
       if (playingLesson === lesson.id) {
         setPlayingLesson(null);
+      }
+
+      if (managingQuizLesson === lesson.id) {
+        setManagingQuizLesson(null);
       }
 
       await fetchCourseData();
@@ -529,6 +543,8 @@ export default function CourseManager({ slug }: { slug: string }) {
                       {sectionLessons.map((lesson, lessonIndex) => {
                         const embedUrl = getYouTubeEmbedUrl(lesson.video_url);
                         const isPlaying = playingLesson === lesson.id;
+                        const isManagingQuiz =
+                          managingQuizLesson === lesson.id;
 
                         return (
                           <div key={lesson.id}>
@@ -576,6 +592,19 @@ export default function CourseManager({ slug }: { slug: string }) {
 
                               <button
                                 type="button"
+                                className="course-manager-watch-link"
+                                onClick={() =>
+                                  setManagingQuizLesson(
+                                    isManagingQuiz ? null : lesson.id
+                                  )
+                                }
+                              >
+                                <ClipboardList size={15} />
+                                {isManagingQuiz ? "Close Quiz" : "Manage Quiz"}
+                              </button>
+
+                              <button
+                                type="button"
                                 className="course-manager-delete-btn"
                                 onClick={() => deleteLesson(lesson)}
                                 title="Delete lecture"
@@ -595,6 +624,13 @@ export default function CourseManager({ slug }: { slug: string }) {
                                   allowFullScreen
                                 />
                               </div>
+                            )}
+
+                            {isManagingQuiz && (
+                              <LessonQuizManager
+                                lessonId={lesson.id}
+                                lessonTitle={lesson.title}
+                              />
                             )}
                           </div>
                         );
