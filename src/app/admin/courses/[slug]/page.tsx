@@ -1,15 +1,14 @@
 
+import { Suspense } from "react";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminHeader from "@/components/admin/AdminHeader";
 import CourseManager from "@/components/admin/CourseManager";
 
-export default async function Page({
-  params,
+function CoursePageContent({
+  slug,
 }: {
-  params: Promise<{ slug: string }>;
+  slug: string;
 }) {
-  const { slug } = await params;
-
   return (
     <div style={{ display: "flex", minHeight: "100vh" }}>
       <AdminSidebar />
@@ -19,5 +18,19 @@ export default async function Page({
         <CourseManager slug={slug} />
       </main>
     </div>
+  );
+}
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  return (
+    <Suspense fallback={<div>Loading course manager...</div>}>
+      <CoursePageContent slug={slug} />
+    </Suspense>
   );
 }
