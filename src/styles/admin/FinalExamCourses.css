@@ -1,0 +1,261 @@
+
+.final-exam-page {
+  width: 100%;
+  padding: 35px;
+  color: #eaf1ff;
+}
+
+.final-exam-heading {
+  margin-bottom: 30px;
+}
+
+.final-exam-eyebrow {
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.final-exam-heading h1 {
+  margin: 10px 0;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.final-exam-heading p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.final-exam-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.final-exam-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: #111c30;
+  border: 1px solid #263650;
+  border-radius: 14px;
+}
+
+.final-exam-stat-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.final-exam-stat-icon.blue {
+  background: #1d4ed833;
+  color: #60a5fa;
+}
+
+.final-exam-stat-icon.green {
+  background: #16a34a25;
+  color: #4ade80;
+}
+
+.final-exam-stat-icon.orange {
+  background: #f9731625;
+  color: #fb923c;
+}
+
+.final-exam-stat span {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.final-exam-stat strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 24px;
+}
+
+.final-exam-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.final-exam-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  background: #111c30;
+  border: 1px solid #263650;
+  border-radius: 10px;
+  color: #94a3b8;
+}
+
+.final-exam-search input {
+  width: 100%;
+  padding: 13px 0;
+  color: white;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.final-exam-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 17px;
+  color: white;
+  background: #1d4ed8;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.final-exam-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.final-exam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.final-exam-card {
+  overflow: hidden;
+  background: #111c30;
+  border: 1px solid #263650;
+  border-radius: 15px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.final-exam-card:hover {
+  transform: translateY(-4px);
+  border-color: #3b82f6;
+}
+
+.final-exam-card-image {
+  height: 155px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1e293b;
+  color: #60a5fa;
+}
+
+.final-exam-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.final-exam-card-content {
+  padding: 20px;
+}
+
+.final-exam-course-label {
+  color: #60a5fa;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.final-exam-card-content h3 {
+  margin: 9px 0;
+  font-size: 19px;
+}
+
+.final-exam-card-content > p {
+  min-height: 42px;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.final-exam-details {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.final-exam-details div,
+.final-exam-not-created {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #aebed3;
+  font-size: 12px;
+}
+
+.final-exam-details svg {
+  color: #60a5fa;
+}
+
+.final-exam-not-created {
+  margin: 18px 0;
+  color: #fb923c;
+}
+
+.final-exam-manage-btn {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: white;
+  background: #2563eb;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.final-exam-manage-btn:hover {
+  background: #1d4ed8;
+}
+
+.final-exam-empty,
+.final-exam-error {
+  padding: 35px;
+  text-align: center;
+  background: #111c30;
+  border: 1px solid #263650;
+  border-radius: 12px;
+  color: #94a3b8;
+}
+
+.final-exam-error {
+  margin-bottom: 20px;
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
+
+@media (max-width: 700px) {
+  .final-exam-page {
+    padding: 20px 14px;
+  }
+
+  .final-exam-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .final-exam-toolbar {
+    flex-direction: column;
+  }
+
+  .final-exam-refresh {
+    min-height: 43px;
+    justify-content: center;
+  }
+}
