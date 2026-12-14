@@ -1,0 +1,177 @@
+
+.student-final-exam {
+  width: 100%;
+  padding: 28px;
+  border: 1px solid rgba(120, 150, 200, 0.16);
+  border-radius: 18px;
+  background: #101a2b;
+  color: #f1f5f9;
+}
+
+.student-final-exam-header {
+  margin-bottom: 28px;
+}
+
+.student-final-exam-header > span {
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.student-final-exam-header h2 {
+  margin: 10px 0;
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.student-final-exam-header p {
+  color: #aab8cc;
+  line-height: 1.7;
+}
+
+.student-final-exam-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.student-final-exam-meta span {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #1d2b42;
+  color: #bfdbfe;
+  font-size: 13px;
+}
+
+.student-final-exam-questions {
+  display: grid;
+  gap: 20px;
+}
+
+.student-final-exam-question {
+  padding: 22px;
+  border: 1px solid #293b55;
+  border-radius: 14px;
+  background: #142238;
+}
+
+.student-final-exam-question h3 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.student-final-exam-options {
+  display: grid;
+  gap: 10px;
+}
+
+.student-final-exam-options label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid #344760;
+  border-radius: 10px;
+  background: #192a42;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-final-exam-options label:hover {
+  border-color: #60a5fa;
+}
+
+.student-final-exam-options label.selected {
+  border-color: #3b82f6;
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.student-final-exam-options input {
+  width: 17px;
+  height: 17px;
+  accent-color: #3b82f6;
+}
+
+.student-final-exam-options span {
+  color: #dbeafe;
+  font-size: 14px;
+}
+
+.student-final-exam-submit,
+.student-final-exam-result button {
+  margin-top: 24px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-final-exam-submit:hover,
+.student-final-exam-result button:hover {
+  background: #1d4ed8;
+}
+
+.student-final-exam-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.student-final-exam-result {
+  padding: 24px;
+  border-radius: 14px;
+  background: #1b2b42;
+}
+
+.student-final-exam-result.passed {
+  border: 1px solid #16a34a;
+}
+
+.student-final-exam-result.failed {
+  border: 1px solid #dc6b6b;
+}
+
+.student-final-exam-result h3 {
+  margin-top: 0;
+}
+
+.student-final-exam-result strong {
+  font-size: 24px;
+}
+
+.student-final-exam-state {
+  padding: 25px;
+  border-radius: 12px;
+  background: #142238;
+  color: #dbeafe;
+}
+
+.student-final-exam-error {
+  margin-top: 16px;
+  color: #fca5a5;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .student-final-exam {
+    padding: 17px;
+  }
+
+  .student-final-exam-header h2 {
+    font-size: 22px;
+  }
+
+  .student-final-exam-question {
+    padding: 16px;
+  }
+
+  .student-final-exam-meta {
+    flex-direction: column;
+  }
+}

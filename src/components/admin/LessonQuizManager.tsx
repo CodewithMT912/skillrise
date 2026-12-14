@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Trash2, Save, Loader2, ClipboardList } from "lucide-react";
+import { Plus, Trash2, Save, Loader2, ClipboardList, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase";
 import "../../styles/admin/LessonQuizManager.css";
 
@@ -67,15 +67,13 @@ export default function LessonQuizManager({
       if (!quizData) {
         setQuiz(null);
         setQuestions([]);
-        setLoading(false);
         return;
       }
 
       setQuiz(quizData as Quiz);
       setQuizTitle(quizData.title);
       setInstructions(
-        quizData.instructions ||
-          "Answer all questions carefully."
+        quizData.instructions || "Answer all questions carefully."
       );
 
       const { data: questionData, error: questionError } =
@@ -111,8 +109,7 @@ export default function LessonQuizManager({
         loadedQuestions.push({
           ...question,
           options: optionData || [],
-          correct_option_id:
-            answerData?.correct_option_id || "",
+          correct_option_id: answerData?.correct_option_id || "",
         });
       }
 
@@ -166,10 +163,21 @@ export default function LessonQuizManager({
   async function addQuestion(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!quiz || !questionText.trim()) return;
+    if (!quiz || !questionText.trim()) {
+      setError("Please enter a question.");
+      return;
+    }
 
     if (options.some((option) => !option.trim())) {
       setError("Please fill in all four answer options.");
+      return;
+    }
+
+    if (
+      Number(correctIndex) < 0 ||
+      Number(correctIndex) > 3
+    ) {
+      setError("Please select the correct answer.");
       return;
     }
 
@@ -214,7 +222,8 @@ export default function LessonQuizManager({
       }
 
       const correctOption = savedOptions.find(
-        (option) => option.position === Number(correctIndex) + 1
+        (option) =>
+          option.position === Number(correctIndex) + 1
       );
 
       if (!correctOption) {
@@ -280,6 +289,29 @@ export default function LessonQuizManager({
 
   async function togglePublish() {
     if (!quiz) return;
+
+    if (!quiz.is_published) {
+      const incompleteQuestion = questions.find(
+        (question) =>
+          question.options.length !== 4 ||
+          !question.correct_option_id ||
+          !question.options.some(
+            (option) => option.id === question.correct_option_id
+          )
+      );
+
+      if (incompleteQuestion) {
+        setError(
+          "Every question must have four options and one correct answer before publishing."
+        );
+        return;
+      }
+    }
+
+    if (questions.length === 0) {
+      setError("Add at least one question before publishing.");
+      return;
+    }
 
     setSaving(true);
     setError("");
@@ -424,10 +456,28 @@ export default function LessonQuizManager({
               />
 
               <label>Answer Options</label>
+              <p className="lesson-quiz-correct-hint">
+                Select the radio button beside the correct answer.
+              </p>
 
               {options.map((option, index) => (
-                <div className="lesson-quiz-option-input" key={index}>
+                <div
+                  className="lesson-quiz-option-input"
+                  key={index}
+                >
+                  <label className="lesson-quiz-correct-radio">
+                    <input
+                      type="radio"
+                      name={`correct-answer-${lessonId}`}
+                      value={index}
+                      checked={correctIndex === String(index)}
+                      onChange={() => setCorrectIndex(String(index))}
+                      aria-label={`Mark option ${index + 1} as correct`}
+                    />
+                  </label>
+
                   <span>{String.fromCharCode(65 + index)}</span>
+
                   <input
                     value={option}
                     onChange={(e) =>
@@ -440,21 +490,15 @@ export default function LessonQuizManager({
                     placeholder={`Option ${index + 1}`}
                     required
                   />
+
+                  {correctIndex === String(index) && (
+                    <CheckCircle2
+                      size={18}
+                      className="lesson-quiz-correct-icon"
+                    />
+                  )}
                 </div>
               ))}
-
-              <label>Correct Answer</label>
-              <select
-                value={correctIndex}
-                onChange={(e) => setCorrectIndex(e.target.value)}
-              >
-                {options.map((option, index) => (
-                  <option value={index} key={index}>
-                    {String.fromCharCode(65 + index)} —{" "}
-                    {option.trim() || `Option ${index + 1}`}
-                  </option>
-                ))}
-              </select>
 
               <div className="lesson-quiz-form-actions">
                 <button
@@ -471,7 +515,10 @@ export default function LessonQuizManager({
                   disabled={saving}
                 >
                   {saving ? (
-                    <Loader2 className="lesson-quiz-spinner" size={17} />
+                    <Loader2
+                      className="lesson-quiz-spinner"
+                      size={17}
+                    />
                   ) : (
                     <Plus size={17} />
                   )}
@@ -519,7 +566,9 @@ export default function LessonQuizManager({
                         <span>
                           {String.fromCharCode(64 + option.position)}
                         </span>
+
                         {option.option_text}
+
                         {option.id === question.correct_option_id && (
                           <strong>Correct Answer</strong>
                         )}
